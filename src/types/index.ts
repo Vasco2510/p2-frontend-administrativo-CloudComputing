@@ -22,3 +22,24 @@ export interface DashboardResponse {
   total: number;
   message: string;
 }
+
+
+export interface DashboardSummary {
+  totalPedidos: number;
+  pedidosHoy: number;
+  pedidosActivos: number;
+  tiempoPromedioEntrega: number;
+  ultimaActualizacion: string;
+}
+
+export interface PopularProduct {
+  producto: string;
+  cantidad: number;
+}
+
+export interface DashboardMetrics {
+  pedidosPorEstado: Record<string, number>; // Ej: { CREATED: 0, COOKING: 2 }
+  tiemposPorEtapa: Record<string, number>;
+  pedidosUltimaSemana: number[];
+  productosPopulares: PopularProduct[];
+}

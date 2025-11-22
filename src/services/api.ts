@@ -1,4 +1,4 @@
-import { Order, DashboardResponse } from '../types';
+import { Order, DashboardResponse , DashboardMetrics, DashboardSummary} from '../types';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -16,5 +16,30 @@ export const getOrders = async (): Promise<Order[]> => {
   } catch (error) {
     console.error(error);
     return [];
+  }
+};
+
+
+// Asegúrate de importar DashboardSummary y DashboardMetrics desde '../types'
+
+export const getDashboardSummary = async (): Promise<DashboardSummary | null> => {
+  try {
+    const res = await fetch(`${API_URL}/dashboard/resumen`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('Error al obtener resumen');
+    return await res.json();
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+};
+
+export const getDashboardMetrics = async (): Promise<DashboardMetrics | null> => {
+  try {
+    const res = await fetch(`${API_URL}/dashboard/metricas`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('Error al obtener métricas');
+    return await res.json();
+  } catch (error) {
+    console.error(error);
+    return null;
   }
 };
